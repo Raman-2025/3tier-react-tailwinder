@@ -1,18 +1,25 @@
-#-----------stage 1 = build -----------
-FROM nginx:18-slim AS builder
+# stage 1: Build React App
+
+FROM node:18-slim As builder
 
 WORKDIR /app
 
-COPY . .
+COPY package.json package-lock.json ./
 
 RUN npm install
 
+COPY . .
 
-#----------stage 2 = serve the app -----------
-FROM nginx:latest-slim
+RUN npm run build
 
-COPY --from=builder /app /app
+# stage 2: Server with nginx
+
+FROM nginx:alpine
+
+COPY nginx.conf /etc/nginx/nginx.conf
+
+COPY --from=builder /app/build /usr/share/nginx/html
 
 EXPOSE 80
 
-RUN ["html","index"]
+CMD ["nginx","-g","daemon off;"]

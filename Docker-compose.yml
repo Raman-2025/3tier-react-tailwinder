@@ -1,21 +1,21 @@
-version:
 
 services:
   db:
-    image: postgress:15
-    container_name: postgress_db
+    image: postgres:15
+    container_name: postgres_db
     ports:
       - "5432:5432"
     networks:
-      -      ------------------
+      - app-network
     volumes:
-      - mypostgress-db:/var/lib/postgresql/data
-    environments:
-      POSTGRES_ROOT_PASSWORD=root
-      POSTGRES_DATABASE=database-----------
+      - ./mypostgres-db:/var/lib/postgresql/data
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: root
+      POSTGRES_DB: mydb
     restart: always  
     healthcheck: 
-       ["CMD","postgreaaadmin","ping","-h","localhost","uroot","-proot"]
+      test: ["CMD-SHELL", "pg_isready","-d","mydb"]
       interval: 10s
       timeout: 5s
       start_period: 60s
@@ -26,38 +26,34 @@ services:
   frontend:
     build:
       context: ./frontend
-    container_name: frontend
+    container_name: frontend_cont
     ports:
       - "80:80"
     networks:
-      - 
-    depands-on:
-      - backend
+      - app-network
     restart: always
 
 
   backend:
-    container_name: backend
+    container_name: backend_cont
     build:
       context: ./backend
-    environment:       __________________
-       DB_HOST: postgress_db            |
-       DB_DATABASE: database            |  env_file:   - ".env"
-       DB_PASSWORD: root                |
-       _USER: root      _________________
+    environment:  
+       POSTGRES_HOST: postgres_db            
+       POSTGRES_DATABASE: mydb         
+       POSTGRES_PASSWORD: root                
+       POSTGRES_USER: postgres    
     ports: 
       - "5000:5000"
     networks:
-      -  
-    depends on:
-         db
+      - app-network  
     restart: always
 
 
 networks:
-
+   app-network:
 
 volumes:  
-   mypostgress-db:
+   mypostgres-db:
     
   
