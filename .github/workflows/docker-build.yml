@@ -29,11 +29,11 @@ jobs:
         with:
           context: ./frontend
           push: true
-          tags: ghcr.io/${{ github.repository_owner }}/secure-app-frontend:latest
+          tags: ghcr.io/raman-2025/secure-app-frontend:latest
 
       - name: Build Backend
         uses: docker/build-push-action@v6
         with:
           context: ./backend
           push: true
-          tags: ghcr.io/${{ github.repository_owner }}/secure-app-backend:latest
+          tags: ghcr.io/raman-2025/secure-app-backend:latest
