@@ -6,7 +6,7 @@ function HeroSection() {
       <h1 className="text-4xl font-bold">Welcome to My Website</h1>
       <h1 className="text-4xl font-bold">Hello Dosto</h1>
       <p className="mt-4 text-lg">A modern React-based web application</p>
-      <p className="mt-4 text-lg">Ramandeep</p>
+    
     </section>
   );
 }
